@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10. Sınıf Coğrafya · 2. Ünite: Mekânsal Bilgi Teknolojileri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Üst Çubuk -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btnSidebarToggle" class="icon-btn mobile-only" title="Menüyü Aç/Kapat" aria-label="Menü">☰</button>
+      <div class="brand">
+        <span class="brand-compass" aria-hidden="true">🛰️</span>
+        <div>
+          <div class="brand-sub">10. SINIF COĞRAFYA · 2. ÜNİTE</div>
+          <h1 class="brand-title">Mekânsal Bilgi Teknolojileri</h1>
+        </div>
+      </div>
+    </div>
+    <div class="topbar-center">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progressText">Tamamlanan: 0 / 18 Görev</span>
+          <span id="liveScoreBadge" class="score-pill">Anlık Puan: 0 / 100</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div id="studentPill" class="student-pill hidden" title="Öğrenci bilgilerini düzenle">
+        <span>👤</span>
+        <span id="studentPillText"></span>
+      </div>
+      <button id="btnShowSummary" class="btn btn-primary btn-sm">📊 Karne & Gönder</button>
+      <button id="btnTeacherModal" class="btn btn-outline btn-sm" title="Google E-Tablolar Ayarı">⚙️ E-Tablo</button>
+    </div>
+  </header>
+
+  <!-- Giriş Ekranı -->
+  <section id="welcomeScreen" class="welcome-screen">
+    <div class="welcome-card">
+      <div class="welcome-hero">
+        <span class="hero-tag">MEB 10. SINIF COĞRAFYA DERS KİTABI · s. 28–45</span>
+        <h2>2. Ünite: Mekânsal Bilgi Teknolojileri</h2>
+        <p>Ders kitabındaki <strong>Başlarken, AYDES, Etkinlikler, Vektör Harita Performans Çalışması, Öz Değerlendirme Formu</strong> ve <strong>12 Ölçme-Değerlendirme Sorusunun</strong> tamamını orijinal yüksek çözünürlüklü kitap haritalarıyla çözün; <strong>100 puan</strong> üzerinden sonucunuzu anında görün ve cevaplarınızla birlikte öğretmeninizin Google E-Tablosuna gönderin.</p>
+        <div class="hero-stats">
+          <div class="stat-box"><strong>5</strong><span>Modül</span></div>
+          <div class="stat-box"><strong>18</strong><span>İnteraktif Görev</span></div>
+          <div class="stat-box"><strong>12</strong><span>Ölçme Sorusu</span></div>
+          <div class="stat-box"><strong>100</strong><span>Tam Puan</span></div>
+        </div>
+      </div>
+
+      <form id="studentForm" class="welcome-form">
+        <h3>Öğrenci Girişi</h3>
+        <p class="muted">Bilgileriniz 100 puanlık anlık karne ve Google E-Tablo kaydı için kullanılır.</p>
+        <div class="form-grid">
+          <label class="field">
+            <span>Ad Soyad *</span>
+            <input type="text" id="inputName" required placeholder="Örn: Elif Kaya" autocomplete="name" />
+          </label>
+          <label class="field">
+            <span>Sınıf / Şube *</span>
+            <input type="text" id="inputClass" required placeholder="Örn: 10-A" />
+          </label>
+          <label class="field">
+            <span>Okul Numarası *</span>
+            <input type="text" id="inputSchoolNo" required placeholder="Örn: 245" />
+          </label>
+        </div>
+        <div class="welcome-actions">
+          <button type="submit" class="btn btn-primary btn-lg">🚀 Uygulamaya Başla</button>
+          <button type="button" id="btnResumeDemo" class="btn btn-ghost hidden">Kaldığım Yerden Devam Et</button>
+        </div>
+        <div id="webhookStatusBanner" class="status-banner"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Ana Çalışma Alanı -->
+  <div id="appShell" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-head">
+        <span>2. ÜNİTE HARİTASI (100 PUAN)</span>
+        <button id="btnResetAll" class="link-danger" title="Tüm yanıtları sıfırla">Sıfırla</button>
+      </div>
+      <nav id="sidebarNav" class="sidebar-nav"></nav>
+    </aside>
+
+    <main id="mainContent" class="main-content">
+      <div id="taskContainer" class="task-container"></div>
+    </main>
+  </div>
+
+  <!-- Tam Ekran Harita Büyütme (Lightbox) -->
+  <div id="zoomModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="zoomCaption"></span>
+        <button id="btnCloseZoom" class="btn btn-outline btn-sm">✕ Kapat</button>
+      </div>
+      <img id="zoomImg" src="" alt="" />
+    </div>
+  </div>
+
+  <!-- Öğretmen / Google E-Tablo Ayar Modalı -->
+  <div id="teacherModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">⚙️ Google E-Tablolar Bağlantı Ayarları (10. Sınıf)</h3>
+        <button id="btnCloseModal" class="icon-btn" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="info-box">
+          <strong>📊 10. Sınıf Google E-Tablonuz:</strong>
+          <p id="sheetRefWrap" style="margin:6px 0 0;"></p>
+        </div>
+
+        <label class="field" style="margin-top:14px;">
+          <span>Google Apps Script Web Uygulaması URL'si (<code>.../exec</code>)</span>
+          <input type="url" id="inputWebhookUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+        </label>
+        <div class="modal-btn-row">
+          <button type="button" id="btnSaveWebhook" class="btn btn-primary">Kaydet</button>
+          <button type="button" id="btnTestWebhook" class="btn btn-outline">Bağlantıyı Test Et</button>
+          <button type="button" id="btnCopyShareLink" class="btn btn-outline">🔗 Öğrenci Linkini Kopyala</button>
+        </div>
+        <div id="webhookTestResult" class="muted" style="margin-top:8px;font-size:0.88rem;"></div>
+
+        <details class="setup-guide" style="margin-top:16px;">
+          <summary><strong>📘 Google E-Tabloyu 2 Dakikada Bağlama Adımları</strong></summary>
+          <ol>
+            <li>Yukarıdaki <strong>10. Sınıf Google E-Tablonuzu</strong> açın.</li>
+            <li>Üst menüden <strong>Uzantılar → Apps Script</strong>'e tıklayın.</li>
+            <li>Aşağıdaki butonla <code>google-apps-script.gs</code> kodunu kopyalayıp editöre yapıştırın ve kaydedin.</li>
+            <li><strong>Dağıt → Yeni dağıtım → Tür: Web uygulaması</strong> (Yürütme: <em>Ben</em>, Erişimi olanlar: <em>Herkes</em>) seçip dağıtın.</li>
+            <li>Oluşan <code>.../exec</code> URL'sini yukarıdaki kutuya yapıştırıp <strong>Kaydet</strong>'e basın.</li>
+          </ol>
+          <button type="button" id="btnCopyGasCode" class="btn btn-outline btn-sm">📋 google-apps-script.gs Kodunu Kopyala</button>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- Telif Hakkı Alt Bilgi -->
+  <footer class="site-footer">
+    <strong>© Harun İNALCIK · Alvarlıefe Anadolu Lisesi Coğrafya Öğrenim Teknolojileri</strong>
+    <span class="footer-sub">Bu web tabanlı öğretim uygulaması ve değerlendirme arayüzü telif haklarıyla korunmaktadır. İzinsiz kopyalanamaz veya çoğaltılamaz.</span>
+  </footer>
+
+  <script defer src="./js/bundle.js?v=2"></script>
+</body>
+</html>
